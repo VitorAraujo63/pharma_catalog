@@ -15,34 +15,11 @@ class CatalogMenu extends StatefulWidget {
 class _CatalogMenuState extends State<CatalogMenu> {
   List<Remedio> _remedios = [];
 
-  var nomeController = TextEditingController();
-  var descricaoController = TextEditingController();
-  var precoController = TextEditingController();
-  var imagemController = TextEditingController();
-
   void _atualizarLista() async {
     final remedios = await DataAccessObject.listarRemedios();
     setState(() {
       _remedios = remedios;
     });
-  }
-
-  Future<bool> _excluirRemedio(Remedio remedio) async {
-    final resultado = await DataAccessObject.excluirRemedio(remedio);
-    _atualizarLista();
-    return resultado;
-  }
-
-  Future<int> _incluirRemedio(Remedio remedio) async {
-    final id = await DataAccessObject.incluirRemedio(remedio);
-    _atualizarLista();
-    return id;
-  }
-
-  Future<int> _alterarRemedio(Remedio remedio) async {
-    final id = await DataAccessObject.alterarRemedio(remedio);
-    _atualizarLista();
-    return id;
   }
 
   @override
